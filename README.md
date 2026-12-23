@@ -4,8 +4,15 @@ This repo follows my progress as I learn how neural networks work by building th
 
 ## Progress
 
-- **Step 1** — I started with a model that learns pairs of opposite words, like `hot` and `cold`, using plain Python.
-- **Step 2** — I added a hidden layer with ReLU and started using NumPy. The model learns to generate text by predicting one character at a time from the previous 20 characters.
+### Step 1 — Linear Word-to-Word Model (`Step-1/opposite_model.py`)
+- Pure Python (no NumPy).
+- Single linear layer (`INPUT_DIMENSION × INPUT_DIMENSION`), no bias, no activation.
+- One-hot encodes words and predicts target words using squared error.
+
+### Step 2 — Non-Linear Character Model (`Step-2/non_linear_model.py`)
+- NumPy, 3-layer MLP: input (`560`) → hidden (`128`, ReLU) → output (`28`, Softmax).
+- Sliding context window (`WINDOW_SIZE = 20`) with one-hot character encoding.
+- Cross-entropy loss, backpropagation, and greedy (`np.argmax`) character-by-character generation.
 
 ## Running the code
 
